@@ -9,8 +9,14 @@ UE 5.9 · WebAssembly · Desktop SM5
 | 场景 | 操作 |
 | --- | --- |
 | 菜单 | ↑ / ↓ 选择，Enter 确认 |
-| 自由弹奏 | 移动鼠标选择和弦，数字键 1–6 单独拨弦，↑ / ↓ 扫弦 |
+| 自由弹奏 | 移动鼠标选择和弦，数字键 1–6 单独拨弦，左键按下或空格键扫弦 |
 | 自由探索 | WASD 移动，鼠标调整视角 |
+
+## v3 更新
+
+- 皮肤使用全分辨率次表面散射，修复手部和面部的色带。
+- 鼠标左键按下即扫弦，也可按空格键。
+- UE 预热清单共 211 条，网页端预热 236 个模块和 205 条管线，减少剧院场景的长帧。
 
 ## v2 更新
 
@@ -20,6 +26,6 @@ UE 5.9 · WebAssembly · Desktop SM5
 
 ## 部署
 
-[Release v2](https://github.com/EanoJiang/tlou2-playguitar-web/releases/tag/v2) 保存当前网页归档，保留 [v1](https://github.com/EanoJiang/tlou2-playguitar-web/releases/tag/v1) 供回滚。GitHub Actions 在部署前核对归档 SHA-256，并逐项验证资源清单中的文件大小与 SHA-1。
+[Release v3](https://github.com/EanoJiang/tlou2-playguitar-web/releases/tag/v3) 保存当前网页归档，保留 [v2](https://github.com/EanoJiang/tlou2-playguitar-web/releases/tag/v2) 和 [v1](https://github.com/EanoJiang/tlou2-playguitar-web/releases/tag/v1) 供回滚。GitHub Actions 在部署前核对归档 SHA-256，并逐项验证资源清单中的文件大小与 SHA-1。
 
 [查看部署记录](https://github.com/EanoJiang/tlou2-playguitar-web/actions)
