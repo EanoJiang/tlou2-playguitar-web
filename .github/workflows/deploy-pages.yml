@@ -1,0 +1,55 @@
+name: Deploy WebGPU demo
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Download and verify release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download v1 --repo EanoJiang/tlou2-playguitar-web -p wasm-site-v1.tar.gz
+          echo 'a44b62a8c16d1d4b1fc538e85f9192036b22afd0b39807f59948e44a010c4531  wasm-site-v1.tar.gz' | sha256sum -c -
+          mkdir _site
+          tar -xzf wasm-site-v1.tar.gz -C _site
+          touch _site/.nojekyll
+      - name: Check every manifest entry
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          root = pathlib.Path('_site').resolve()
+          entries = json.loads((root/'wasm-manifest.json').read_text())
+          if not entries:
+              raise ValueError('Empty manifest')
+          total = 0
+          for item in entries:
+              path = (root/item['url']).resolve()
+              if not path.is_relative_to(root) or not path.is_file() or path.stat().st_size != item['size']:
+                  raise ValueError(item['url'])
+              with path.open('rb') as stream:
+                  if hashlib.file_digest(stream, 'sha1').hexdigest() != item['sha1']:
+                      raise ValueError(item['url'])
+              total += item['size']
+          print(f'Checked {len(entries)} files, {total} bytes')
+          PY
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+          include-hidden-files: true
+      - id: deployment
+        uses: actions/deploy-pages@v4
