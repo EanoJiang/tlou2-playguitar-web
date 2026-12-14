@@ -22,10 +22,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh release download v1 --repo EanoJiang/tlou2-playguitar-web -p wasm-site-v1.tar.gz
-          echo 'a44b62a8c16d1d4b1fc538e85f9192036b22afd0b39807f59948e44a010c4531  wasm-site-v1.tar.gz' | sha256sum -c -
+          gh release download v2 --repo EanoJiang/tlou2-playguitar-web -p wasm-site-v2.tar.gz
+          echo '98651cd51bef08c0ec4987253110ca7062b83971dc1c641601744f8fcb6386ce  wasm-site-v2.tar.gz' | sha256sum -c -
           mkdir _site
-          tar -xzf wasm-site-v1.tar.gz -C _site
+          tar -xzf wasm-site-v2.tar.gz -C _site
           touch _site/.nojekyll
       - name: Check every manifest entry
         run: |

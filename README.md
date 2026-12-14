@@ -12,8 +12,14 @@ UE 5.9 · WebAssembly · Desktop SM5
 | 自由弹奏 | 移动鼠标选择和弦，数字键 1–6 单独拨弦，↑ / ↓ 扫弦 |
 | 自由探索 | WASD 移动，鼠标调整视角 |
 
+## v2 更新
+
+- 优化 1080p 下的毛发渲染与显存复用，减少重复分配。
+- 加载时分两路预热管线，UE 清单包含 205 条，网页预热包包含 199 条。
+- 点击右下角「清理缓存」可打开确认弹窗。清理后需重新下载资源。
+
 ## 部署
 
-[Release v1](https://github.com/EanoJiang/tlou2-playguitar-web/releases/tag/v1) 保存网页归档。GitHub Actions 在部署前核对归档 SHA-256，并逐项验证资源清单中的文件大小与 SHA-1。
+[Release v2](https://github.com/EanoJiang/tlou2-playguitar-web/releases/tag/v2) 保存当前网页归档，保留 [v1](https://github.com/EanoJiang/tlou2-playguitar-web/releases/tag/v1) 供回滚。GitHub Actions 在部署前核对归档 SHA-256，并逐项验证资源清单中的文件大小与 SHA-1。
 
 [查看部署记录](https://github.com/EanoJiang/tlou2-playguitar-web/actions)
