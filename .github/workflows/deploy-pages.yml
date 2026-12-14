@@ -22,10 +22,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh release download v3 --repo EanoJiang/tlou2-playguitar-web -p wasm-site-v3.tar.gz
-          echo '03e525fc06ea5385faa7aebab543a7d5b490e0da8e15afb68f8cad4bd8a2748d  wasm-site-v3.tar.gz' | sha256sum -c -
+          gh release download v4 --repo EanoJiang/tlou2-playguitar-web -p wasm-site-v4.tar.gz
+          echo '565cb7356b65a176f494fd89d22c0d3297a03e26b4d5ef3ee73bd531dc8c42af  wasm-site-v4.tar.gz' | sha256sum -c -
           mkdir _site
-          tar -xzf wasm-site-v3.tar.gz -C _site
+          tar -xzf wasm-site-v4.tar.gz -C _site
           cp _site/TLOU2_PLayGuitar/Content/WebGPUPrewarm-SF_WEBGPU_SM5.json _site/
           touch _site/.nojekyll
       - name: Check every manifest entry

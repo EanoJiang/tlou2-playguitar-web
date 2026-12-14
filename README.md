@@ -9,8 +9,13 @@ UE 5.9 · WebAssembly · Desktop SM5
 | 场景 | 操作 |
 | --- | --- |
 | 菜单 | ↑ / ↓ 选择，Enter 确认 |
-| 自由弹奏 | 移动鼠标选择和弦，数字键 1–6 单独拨弦，左键按下或空格键扫弦 |
+| 自由弹奏 | 移动鼠标选择和弦，数字键 1–6 单独拨弦，左键拨动单弦，空格键扫弦，Q/E 换页，F 自定义 |
 | 自由探索 | WASD 移动，鼠标调整视角 |
+
+## v4 更新
+
+- 更新键鼠和 Xbox、PlayStation 手柄的演奏操作及界面提示。
+- 自由弹奏时左键拨动单弦，空格键扫弦，按 F 打开自定义面板。
 
 ## v3 更新
 
@@ -26,6 +31,6 @@ UE 5.9 · WebAssembly · Desktop SM5
 
 ## 部署
 
-[Release v3](https://github.com/EanoJiang/tlou2-playguitar-web/releases/tag/v3) 保存当前网页归档，保留 [v2](https://github.com/EanoJiang/tlou2-playguitar-web/releases/tag/v2) 和 [v1](https://github.com/EanoJiang/tlou2-playguitar-web/releases/tag/v1) 供回滚。GitHub Actions 在部署前核对归档 SHA-256，并逐项验证资源清单中的文件大小与 SHA-1。
+[Release v4](https://github.com/EanoJiang/tlou2-playguitar-web/releases/tag/v4) 保存当前网页归档，保留 [v3](https://github.com/EanoJiang/tlou2-playguitar-web/releases/tag/v3)、[v2](https://github.com/EanoJiang/tlou2-playguitar-web/releases/tag/v2) 和 [v1](https://github.com/EanoJiang/tlou2-playguitar-web/releases/tag/v1) 供回滚。GitHub Actions 在部署前核对归档 SHA-256，并逐项验证资源清单中的文件大小与 SHA-1。
 
 [查看部署记录](https://github.com/EanoJiang/tlou2-playguitar-web/actions)
